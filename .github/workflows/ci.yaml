@@ -40,9 +40,13 @@ jobs:
         include:
           # default for every version, entries below overwrite it
           - extensions: "pcntl xdebug zip intl bcmath rdkafka pdo_pgsql pdo_mysql gd opentelemetry mongodb"
-          # xdebug and rdkafka have no stable release that supports PHP 8.6 yet
+          # xdebug and rdkafka have no stable release that supports PHP 8.6 yet,
+          # mbstring is no longer part of the base image
           - version: "8.6"
-            extensions: "pcntl zip intl bcmath pdo_pgsql pdo_mysql gd opentelemetry mongodb"
+            extensions: "pcntl zip intl bcmath mbstring pdo_pgsql pdo_mysql gd"
+            # no pecl in the PHP 8.6 images, so everything not bundled with PHP comes from PIE
+            pie_extensions: "open-telemetry/ext-opentelemetry mongodb/mongodb-extension"
+            pie_build_deps: "libsasl2-dev libsnappy-dev libssl-dev libzstd-dev zlib1g-dev"
 
     runs-on: ${{ matrix.platform.runner }}
 
@@ -85,6 +89,8 @@ jobs:
           build-args: |
             VERSION=${{ matrix.version }}
             EXTENSIONS=${{ matrix.extensions }}
+            PIE_EXTENSIONS=${{ matrix.pie_extensions }}
+            PIE_BUILD_DEPS=${{ matrix.pie_build_deps }}
 
       - name: Build and push (main only)
         id: build_push
@@ -104,6 +110,8 @@ jobs:
           build-args: |
             VERSION=${{ matrix.version }}
             EXTENSIONS=${{ matrix.extensions }}
+            PIE_EXTENSIONS=${{ matrix.pie_extensions }}
+            PIE_BUILD_DEPS=${{ matrix.pie_build_deps }}
 
       - name: Store digest (main only)
         if: ${{ github.ref_name == 'main' }}
