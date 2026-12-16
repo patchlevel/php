@@ -1,7 +1,10 @@
 # PHP Images
 
-Ready-to-use docker images for PHP 8.1–8.5 (`ghcr.io/patchlevel/php`) plus a
-small `phpenv` helper that gives you `php81` … `php85` commands on your `$PATH`.
+Ready-to-use docker images for PHP 8.3–8.6 (`ghcr.io/patchlevel/php`) plus a
+small `phpenv` helper that gives you `php83` … `php86` commands on your `$PATH`.
+
+The PHP 8.6 image does not include `xdebug` and `rdkafka` yet, because neither has
+a stable release that supports PHP 8.6.
 
 ## Install
 

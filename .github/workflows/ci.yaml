@@ -36,9 +36,13 @@ jobs:
           - platform: linux/arm64
             runner: ubuntu-24.04-arm
             id: linux-arm64
-        version: [ "8.1", "8.2", "8.3", "8.4", "8.5" ]
-        extensions:
-          - "pcntl xdebug zip intl bcmath rdkafka pdo_pgsql pdo_mysql gd opentelemetry mongodb"
+        version: [ "8.3", "8.4", "8.5", "8.6" ]
+        include:
+          # default for every version, entries below overwrite it
+          - extensions: "pcntl xdebug zip intl bcmath rdkafka pdo_pgsql pdo_mysql gd opentelemetry mongodb"
+          # xdebug and rdkafka have no stable release that supports PHP 8.6 yet
+          - version: "8.6"
+            extensions: "pcntl zip intl bcmath pdo_pgsql pdo_mysql gd opentelemetry mongodb"
 
     runs-on: ${{ matrix.platform.runner }}
 
@@ -125,7 +129,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [ "8.1", "8.2", "8.3", "8.4", "8.5" ]
+        version: [ "8.3", "8.4", "8.5", "8.6" ]
 
     steps:
       - name: Set up Docker Buildx
