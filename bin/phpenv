@@ -19,7 +19,7 @@ SHIM_DIR="$PHPENV_ROOT/shims"
 
 # Configuration (overridable via environment).
 PHPENV_IMAGE="${PHPENV_IMAGE:-ghcr.io/patchlevel/php}"
-PHPENV_VERSIONS=(8.1 8.2 8.3 8.4 8.5)
+PHPENV_VERSIONS=(8.3 8.4 8.5 8.6)
 
 BEGIN_MARK="# >>> phpenv >>>"
 END_MARK="# <<< phpenv <<<"
