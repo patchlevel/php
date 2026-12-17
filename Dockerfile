@@ -22,6 +22,7 @@ RUN chmod +x /usr/local/bin/install-php-extensions && \
 ARG PIE_EXTENSIONS=""
 ARG PIE_BUILD_DEPS=""
 RUN --mount=type=bind,from=ghcr.io/php/pie:1-bin,source=/pie,target=/usr/local/bin/pie \
+    --mount=type=secret,id=composer_auth,env=COMPOSER_AUTH \
     set -eux; \
     if [ -n "$PIE_EXTENSIONS" ]; then \
         apt-get update; \

@@ -76,7 +76,12 @@ jobs:
       - name: Build (no push)
         if: ${{ github.ref_name != 'main' }}
         uses: docker/build-push-action@v7
+        env:
+          # PIE reads the GitHub API, anonymous requests share a rate limit per runner IP
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ secrets.GITHUB_TOKEN }}"}}'
         with:
+          secret-envs: |
+            composer_auth=COMPOSER_AUTH
           context: .
           platforms: ${{ matrix.platform.platform }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -96,7 +101,12 @@ jobs:
         id: build_push
         if: ${{ github.ref_name == 'main' }}
         uses: docker/build-push-action@v7
+        env:
+          # PIE reads the GitHub API, anonymous requests share a rate limit per runner IP
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ secrets.GITHUB_TOKEN }}"}}'
         with:
+          secret-envs: |
+            composer_auth=COMPOSER_AUTH
           context: .
           platforms: ${{ matrix.platform.platform }}
           labels: ${{ steps.meta.outputs.labels }}
