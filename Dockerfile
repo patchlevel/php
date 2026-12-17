@@ -21,7 +21,7 @@ RUN chmod +x /usr/local/bin/install-php-extensions && \
 # PHP 8.6 images ship without pecl, third-party extensions are installed with PIE there
 ARG PIE_EXTENSIONS=""
 ARG PIE_BUILD_DEPS=""
-RUN --mount=type=bind,from=ghcr.io/php/pie:1.6.4-bin,source=/pie,target=/usr/local/bin/pie \
+RUN --mount=type=bind,from=ghcr.io/php/pie:1-bin,source=/pie,target=/usr/local/bin/pie \
     set -eux; \
     if [ -n "$PIE_EXTENSIONS" ]; then \
         apt-get update; \
